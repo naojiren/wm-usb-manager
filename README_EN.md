@@ -4,6 +4,17 @@ A touch-friendly software manager for supported WM Android 6 head units. Start i
 
 [Download Full / Lite](https://github.com/naojiren/wm-usb-manager/releases/latest) · [简体中文](README.md) · [Build instructions](docs/BUILD.md)
 
+## Related WM Head-Unit Repositories & Releases
+
+All WM Android 6 head-unit apps maintained under [naojiren](https://github.com/naojiren):
+
+| Application | Description | GitHub Repository | Releases |
+| --- | --- | --- | --- |
+| **WM Software Manager** (`wm-usb-manager`) | USB software removal, batch APK install, factory restore and online updates | [naojiren/wm-usb-manager](https://github.com/naojiren/wm-usb-manager) | [Releases](https://github.com/naojiren/wm-usb-manager/releases) · [Latest](https://github.com/naojiren/wm-usb-manager/releases/latest) |
+| **WM Launcher** (`wm-launcher`) | Portrait/landscape launcher, offline Chinese voice control, cluster music card, battery/TPMS/power telemetry & NTP sync | [naojiren/wm-launcher](https://github.com/naojiren/wm-launcher) | [Releases](https://github.com/naojiren/wm-launcher/releases) · [Latest](https://github.com/naojiren/wm-launcher/releases/latest) |
+| **DiPlay / WePlay for WM** (`diplay-wm`) | Dual-display, wireless/USB CarPlay with low-latency optimization for WM EX5 | [naojiren/diplay-wm](https://github.com/naojiren/diplay-wm) | [Releases](https://github.com/naojiren/diplay-wm/releases) · [Latest](https://github.com/naojiren/diplay-wm/releases/latest) |
+| **OpenHC for WM EX5** (`OpenHC-WMEX5`) | OpenHC adapted for WM EX5 Android 6 ARM 32-bit head units | [naojiren/OpenHC-WMEX5](https://github.com/naojiren/OpenHC-WMEX5) | [Releases](https://github.com/naojiren/OpenHC-WMEX5/releases) · [Latest](https://github.com/naojiren/OpenHC-WMEX5/releases/latest) |
+
 ## Screenshots
 
 Actual app screenshots from validation mode in an Android 6 emulator using read-only sample data. Application lists, counts and available storage are examples, not measurements from a vehicle. The app UI is in Chinese.
@@ -23,6 +34,7 @@ Click an image to view it at full size.
 - Restore factory software in Full using retained system APKs or the supplied local factory packages. Music and BTPhone have permanent shortcuts.
 - Manually check GitHub releases for WM Launcher and WePlay. WePlay uses the numeric `perf` suffix: a larger number is newer.
 - Show available data-partition storage and large, color-coded processing/results messages.
+- Show copyable connection diagnostics with startup mode, failure stage, retries and readable logs. Permission failures during operations also expose the top-bar details button.
 - Optionally inspect and clear recognized historical temporary files, preserving backups, application data and files in use.
 - Keep the manager on the vehicle for software removal and Launcher / WePlay updates without carrying the full USB bundle.
 
@@ -96,7 +108,9 @@ Use the installation page's option to keep the manager on the vehicle. Opening i
 ## Troubleshooting
 
 **Privilege channel unavailable / `Connection refused`**
-The UI cannot reach its privileged worker. Exit, reinsert the complete USB bundle and start through the factory entry. If it still fails, inspect `/data/local/tmp/wm-usb-manager/bootstrap.log` and `worker.log`. Factory startup and privilege behavior depend on head-unit firmware.
+The UI cannot reach its privileged worker. Use **复制详情** (Copy details) in the diagnostic dialog to share the report. Reopen it using **报错详情** in the top bar. Reports include the app version, startup mode, failure stage, original exceptions, retry results and launch output. Unreadable files are identified explicitly; check timestamps before interpreting older logs.
+
+Exit, reinsert the complete USB bundle and start through the factory entry. The bootstrap script also attempts to save a snapshot to USB `wm_manager/permission-diagnostics.txt`; this cannot be written to inaccessible or read-only media. Original logs remain at `/data/local/tmp/wm-usb-manager/bootstrap.log` and `worker.log`. Factory startup and privilege behavior depend on head-unit firmware.
 
 **Does “0 MiB reclaimable” mean the disk is full?**
 No. Reclaimable space counts eligible temporary files only. Available data-partition storage is shown at the top of the installation page.

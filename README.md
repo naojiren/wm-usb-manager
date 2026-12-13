@@ -4,6 +4,17 @@
 
 [下载完整包 / 精简包](https://github.com/naojiren/wm-usb-manager/releases/latest) · [English](README_EN.md) · [构建说明](docs/BUILD.md)
 
+## 自研威马车机软件仓库与发布地址
+
+以下均为作者在 [naojiren](https://github.com/naojiren) 维护的威马 Android 6 车机自研/适配软件，均提供源码仓库与 Release 安装包下载：
+
+| 软件 | 说明 | GitHub 仓库 | Release 下载 |
+| --- | --- | --- | --- |
+| **威马软件管家** (`wm-usb-manager`) | 威马 Android 6 U 盘软件删除、批量安装、原厂恢复与联网更新 | [naojiren/wm-usb-manager](https://github.com/naojiren/wm-usb-manager) | [Releases](https://github.com/naojiren/wm-usb-manager/releases) · [最新版](https://github.com/naojiren/wm-usb-manager/releases/latest) |
+| **威马桌面** (`wm-launcher`) | 横竖屏车机桌面、离线中文语音车控、蓝牙歌词与仪表音乐投屏、电量/胎压/功耗曲线、联网校时 | [naojiren/wm-launcher](https://github.com/naojiren/wm-launcher) | [Releases](https://github.com/naojiren/wm-launcher/releases) · [最新版](https://github.com/naojiren/wm-launcher/releases/latest) |
+| **DiPlay / WePlay 威马优化版** (`diplay-wm`) | 威马 EX5 Android 6.0.1 双屏、无线/USB CarPlay 与低延迟优化 | [naojiren/diplay-wm](https://github.com/naojiren/diplay-wm) | [Releases](https://github.com/naojiren/diplay-wm/releases) · [最新版](https://github.com/naojiren/diplay-wm/releases/latest) |
+| **OpenHC 威马 EX5 适配版** (`OpenHC-WMEX5`) | OpenHC 威马 EX5 适配版，面向 Android 6 与 ARM 32 位车机 | [naojiren/OpenHC-WMEX5](https://github.com/naojiren/OpenHC-WMEX5) | [Releases](https://github.com/naojiren/OpenHC-WMEX5/releases) · [最新版](https://github.com/naojiren/OpenHC-WMEX5/releases/latest) |
+
 ## 界面截图
 
 以下为已发布 APK 在 Android 6 模拟器中以验证模式运行的截图，使用只读演示数据。软件列表、数量和剩余空间为示例，实际以车机扫描结果为准。
@@ -23,6 +34,7 @@
 - **原厂恢复**：完整版优先恢复车机保留的系统程序，必要时调用 U 盘内的原厂 APK；原厂音乐和 BTPhone 提供常用恢复入口。
 - **联网更新**：手动查询威马桌面和 WePlay 的 GitHub 发布包，校验后更新 U 盘文件。WePlay 按文件名中的 `perf` 数字比较新旧，数字越大越新。
 - **空间与进度**：安装页显示车机数据分区剩余空间；底部大字和颜色提示当前处理项、完成项及失败原因。
+- **权限诊断**：连接失败时自动显示启动方式、失败阶段、重试结果及可读取的日志，支持复制详情反馈。操作中的权限错误也可通过顶部“报错详情”查看。
 - **可选清理**：识别历史临时调试文件，先查看清单再选择清理；保留备份、应用数据和正在使用的文件。
 - **留在车机**：安装页可将管家留在车机。拔掉 U 盘后，仅保留软件卸载及桌面、WePlay 的联网更新安装功能，不复制整套附带软件。
 
@@ -98,7 +110,9 @@ BTPhone 下方有红色提醒：**蓝牙电话与 CarPlay 的蓝牙音频冲突*
 ## 常见问题
 
 **权限通道未就绪 / `Connection refused`**
-表示界面没有连上提权后台。先退出管家，将完整 U 盘重新插入并从原厂入口启动，等待扫描。若仍失败，查看 `/data/local/tmp/wm-usb-manager/bootstrap.log` 和 `worker.log`，确认后台是否成功启动。不同车机固件的原厂入口及权限条件可能不同。
+表示界面没有连上提权后台。先查看弹出的诊断窗口，点击 **复制详情** 反馈；关闭窗口后可从顶部 **报错详情** 再次查看。报告包含软件版本、启动方式、失败阶段、原始异常、重试与启动输出。不可读取的文件会明确标注，旧日志需核对时间。
+
+先退出管家，将完整 U 盘重新插入并从原厂入口启动，等待扫描。启动脚本还会尽可能将诊断快照保存到 U 盘 `wm_manager/permission-diagnostics.txt`；只读或不可访问的 U 盘无法写入。原始日志位于 `/data/local/tmp/wm-usb-manager/bootstrap.log` 和 `worker.log`。不同车机固件的原厂入口及权限条件可能不同。
 
 **可清理显示 0 MiB，是存储空间用完了吗？**
 不是。“可清理”只统计符合条件的临时文件；车机剩余空间请看安装页顶部。
