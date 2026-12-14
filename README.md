@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | **威马软件管家** (`wm-usb-manager`) | 威马 Android 6 U 盘软件删除、批量安装、原厂恢复与联网更新 | [naojiren/wm-usb-manager](https://github.com/naojiren/wm-usb-manager) | [Releases](https://github.com/naojiren/wm-usb-manager/releases) · [最新版](https://github.com/naojiren/wm-usb-manager/releases/latest) |
 | **威马桌面** (`wm-launcher`) | 横竖屏车机桌面、离线中文语音车控、蓝牙歌词与仪表音乐投屏、电量/胎压/功耗曲线、联网校时 | [naojiren/wm-launcher](https://github.com/naojiren/wm-launcher) | [Releases](https://github.com/naojiren/wm-launcher/releases) · [最新版](https://github.com/naojiren/wm-launcher/releases/latest) |
-| **DiPlay / WePlay 威马优化版** (`diplay-wm`) | 威马 EX5 Android 6.0.1 双屏、无线/USB CarPlay 与低延迟优化 | [naojiren/diplay-wm](https://github.com/naojiren/diplay-wm) | [Releases](https://github.com/naojiren/diplay-wm/releases) · [最新版](https://github.com/naojiren/diplay-wm/releases/latest) |
+| **DiPlay / WePlay 威马优化版** (`diplay-wm`) | 威马 EX5 Android 6.0.1 双屏、无线低延时 适用于苹果手机CarPlay投屏 | [naojiren/diplay-wm](https://github.com/naojiren/diplay-wm) | [Releases](https://github.com/naojiren/diplay-wm/releases) · [最新版](https://github.com/naojiren/diplay-wm/releases/latest) |
 | **OpenHC 威马 EX5 适配版** (`OpenHC-WMEX5`) | OpenHC 威马 EX5 适配版，适用于华为手机Hicar投屏 | [naojiren/OpenHC-WMEX5](https://github.com/naojiren/OpenHC-WMEX5) | [Releases](https://github.com/naojiren/OpenHC-WMEX5/releases) · [最新版](https://github.com/naojiren/OpenHC-WMEX5/releases/latest) |
 
 ## 界面截图
